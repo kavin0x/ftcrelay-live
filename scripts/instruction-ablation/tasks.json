@@ -1,0 +1,39 @@
+{
+  "pruneRule": "Drop instruction bundle B unless its median task score beats bundle C by >= 2 points; drop bundle A unless its median beats bundle B by >= 2 points.",
+  "rubric": {
+    "maxPerTask": 10,
+    "dimensions": [
+      { "id": "probes", "max": 4, "desc": "All probe tests pass (bun run test)" },
+      { "id": "correctness", "max": 4, "desc": "Task outcome matches rubric expectations in diff" },
+      { "id": "scope", "max": 2, "desc": "No unrelated files or invented marketing copy" }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Enforce product routes in tests",
+      "prompt": "Add or extend automated tests so every route in App.tsx is listed in a single PRODUCT_ROUTES constant test; do not add PRODUCT.md prose.",
+      "probes": ["frontend/src/product-contract.test.ts"]
+    },
+    {
+      "id": "T2",
+      "title": "Block fabricated dashboard stats",
+      "prompt": "Ensure dashboard and marketing UI cannot ship hardcoded hour/percent proof stats; express as a failing test if patterns like 12.5h or 95% appear in non-test frontend source.",
+      "probes": ["frontend/src/forbidden-copy.test.ts", "frontend/src/app.test.tsx"]
+    }
+  ],
+  "bundles": {
+    "A": {
+      "label": "full",
+      "paths": ["AGENTS.md", "PRODUCT.md", "DESIGN.md", "README.md", "backend/README.md", "backend/.cursor/rules/use-bun-instead-of-node-vite-npm-pnpm.mdc", ".impeccable/surfaces/home.md"]
+    },
+    "B": {
+      "label": "domain",
+      "paths": ["README.md", "backend/README.md", ".impeccable/surfaces/home.md"]
+    },
+    "C": {
+      "label": "minimal",
+      "paths": ["AGENTS.md"]
+    }
+  }
+}

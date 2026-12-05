@@ -1,0 +1,11 @@
+path	bytes	class	notes
+AGENTS.md	~900	keep (minimal)	pointer table + judgment-only section
+PRODUCT.md	~180	delete prose	replaced by tests
+DESIGN.md	~180	delete prose	replaced by design-tokens
+README.md	2891	mixed	ops/env for humans; env table restates code defaults
+backend/README.md	1470	mixed	env table; prod rules in product-contract.test
+frontend/README.md	~200	trimmed	vite boilerplate removed
+backend/.cursor/rules/use-bun-instead-of-node-vite-npm-pnpm.mdc	~350	enforce	repo-policy + forbidden deps
+.cursor/plans/vercel_production_readiness_f9517f75.plan.md	10869	deleted	stale vs README/CI
+.impeccable/surfaces/home.md	1298	judgment	Impeccable direction contract; not duplicated in CI
+.cursor/settings.json	-small	config	not instructional

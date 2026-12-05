@@ -1,0 +1,9 @@
+---
+description: Backend Bun toolchain (frontend uses Vite; see root package.json).
+globs: "backend/**"
+alwaysApply: false
+---
+
+Backend: `bun install`, `bun test`, `bun run start`. Enforced by `scripts/repo-policy.test.ts` and root `packageManager`.
+
+Do not add `express`, `better-sqlite3`, `ioredis`, `pg`, `postgres`, `ws`, or `dotenv` to backend dependencies.

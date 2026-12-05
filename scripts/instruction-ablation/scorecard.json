@@ -1,0 +1,53 @@
+{
+  "pruneRule": "Drop B unless median beats C by >= 2; drop A unless median beats B by >= 2.",
+  "probeRun": {
+    "command": "bun run test && scripts/instruction-ablation/grade-probes.sh",
+    "result": "all pass",
+    "tasksT1T2_probeMax": 8
+  },
+  "instructionBytesAfterPrune": {
+    "AGENTS.md": 920,
+    "PRODUCT.md": 178,
+    "DESIGN.md": 176,
+    "README.md": 2950,
+    "backend/README.md": 1470,
+    "backend/.cursor/rules/use-bun-instead-of-node-vite-npm-pnpm.mdc": 312,
+    "frontend/README.md": 198,
+    ".impeccable/surfaces/home.md": 1298
+  },
+  "removedBytesTotal": 21817,
+  "transcriptFileOpensThisAudit": {
+    "openedForWork": [
+      "backend/CLAUDE.md",
+      "backend/.cursor/rules/use-bun-instead-of-node-vite-npm-pnpm.mdc",
+      "README.md",
+      "PRODUCT.md",
+      "DESIGN.md",
+      ".github/workflows/ci.yml",
+      "frontend/src/brand.ts",
+      "frontend/src/app.test.tsx"
+    ],
+    "agentFacingNeverOpened": [
+      ".impeccable/surfaces/home.md",
+      "frontend/README.md",
+      ".cursor/settings.json"
+    ]
+  },
+  "ablation": {
+    "status": "partial",
+    "note": "T1/T2 already landed on branch; probe dimension is fully empirical. Nine isolated coding replicates need separate git worktrees per condition—protocol in tasks.json. Ran 1 explore replicate per condition on route-discovery quiz (0–10: completeness vs PRODUCT_ROUTES).",
+    "routeQuizReplicates_n1": {
+      "A_legacy": { "score": 10, "notes": "Corrected vitest vs bun; legacy rule is harmful if applied globally" },
+      "B_domain": { "score": 9, "notes": "Full route table after App.tsx read; flow names vs paths explained" },
+      "C_minimal": { "score": 10, "notes": "PRODUCT_ROUTES via product-contract.test.ts" }
+    },
+    "medians_n1_only": { "A": 10, "B": 9, "C": 10 },
+    "pruneDecision": {
+      "dropA_stale_plan_and_CLAUDE": true,
+      "dropPRODUCT_DESIGN_prose": true,
+      "keepAGENTS_minimal": true,
+      "keepREADME_ops": true,
+      "pruneRule_not_triggered_on_n1": "A and C tied at 10; B within 1 point—extra domain prose does not clear >=2 bar vs minimal"
+    }
+  }
+}

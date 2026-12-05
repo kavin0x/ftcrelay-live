@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "platform": "web",
+  "colorStrategy": "committed",
+  "colors": {
+    "paper": "#e7eaf2",
+    "slip": "#fbfcff",
+    "ink": "#080d24",
+    "ink2": "#4b5273",
+    "blue": "#2236ff",
+    "blueDark": "#1526c9",
+    "stamp": "#ff3d1e",
+    "ok": "#0a8f4f"
+  },
+  "fonts": {
+    "display": "Archivo",
+    "mono": "JetBrains Mono"
+  },
+  "radius": "2px",
+  "border": "1.5px solid #080d24",
+  "signature": "session-slip-stamp"
+}

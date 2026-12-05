@@ -1,0 +1,30 @@
+{
+  "name": "backend",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "test": "bun test",
+    "db:push": "bunx drizzle-kit push"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@node-rs/argon2": "^2.2.2",
+    "@pothos/core": "^4.18.1",
+    "@vercel/blob": "^2.9.0",
+    "drizzle-orm": "^0.45.4",
+    "graphql": "^17.1.0",
+    "graphql-yoga": "^6.1.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  }
+}
